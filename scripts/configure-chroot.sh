@@ -1,6 +1,7 @@
 #!/bin/bash
 # infinitOS Debian chroot configuration script
-# Installs KDE Plasma, configures branding, and sets up the base system.
+# Installs a minimal KDE Plasma desktop and configures the base system.
+# Uses task-kde-desktop meta-package to avoid guessing individual package names.
 #
 # Usage: ./scripts/configure-chroot.sh /path/to/chroot
 
@@ -30,10 +31,9 @@ mount -t devpts devpts "$CHROOT_DIR/dev/pts" 2>/dev/null || true
 cp /etc/resolv.conf "$CHROOT_DIR/etc/resolv.conf" 2>/dev/null || true
 
 # ---------------------------------------------------------------------------
-# Enable non-free-firmware and contrib repositories
-# (debootstrap minbase only enables main; linux-firmware is in non-free-firmware)
+# Enable all Debian repositories (main, contrib, non-free, non-free-firmware)
 # ---------------------------------------------------------------------------
-log "Enabling non-free-firmware and contrib repositories..."
+log "Configuring apt repositories..."
 cat > "$CHROOT_DIR/etc/apt/sources.list" <<'EOF'
 deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
 deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
@@ -47,42 +47,30 @@ log "Updating package lists..."
 chroot "$CHROOT_DIR" apt-get update
 
 # ---------------------------------------------------------------------------
-# Install base system packages
+# Install kernel and bootloader (UEFI only - BIOS handled by host)
 # ---------------------------------------------------------------------------
-log "Installing base packages..."
+log "Installing kernel and UEFI bootloader..."
 chroot "$CHROOT_DIR" apt-get install -y --no-install-recommends \
     linux-image-amd64 \
-    grub-efi-amd64 \
+    grub-efi-amd64
+
+# ---------------------------------------------------------------------------
+# Install KDE Plasma via task meta-package
+# task-kde-desktop pulls in plasma-workspace, sddm, and core apps correctly
+# ---------------------------------------------------------------------------
+log "Installing KDE Plasma desktop (large download, may take 10-15 min)..."
+chroot "$CHROOT_DIR" apt-get install -y task-kde-desktop
+
+# ---------------------------------------------------------------------------
+# Install essential utilities
+# ---------------------------------------------------------------------------
+log "Installing essential utilities..."
+chroot "$CHROOT_DIR" apt-get install -y --no-install-recommends \
     network-manager \
-    wpasupplicant \
     locales \
     sudo \
     curl \
-    wget \
     ca-certificates
-
-# ---------------------------------------------------------------------------
-# Install KDE Plasma desktop
-# ---------------------------------------------------------------------------
-log "Installing KDE Plasma desktop (this may take a while)..."
-chroot "$CHROOT_DIR" apt-get install -y --no-install-recommends \
-    task-kde-desktop \
-    sddm \
-    plasma-workspace \
-    plasma-wallpapers
-
-# ---------------------------------------------------------------------------
-# Install basic applications
-# ---------------------------------------------------------------------------
-log "Installing basic applications..."
-chroot "$CHROOT_DIR" apt-get install -y --no-install-recommends \
-    firefox-esr \
-    konsole \
-    dolphin \
-    kate \
-    ark \
-    gwenview \
-    okular
 
 # ---------------------------------------------------------------------------
 # Configure locales (French and English)
@@ -96,11 +84,9 @@ chroot "$CHROOT_DIR" bash -c '
 '
 
 # ---------------------------------------------------------------------------
-# Create infinitOS user and configuration
+# Create infinitOS user
 # ---------------------------------------------------------------------------
-log "Creating infinitOS user configuration..."
-
-# Create a default user (optional - live session uses autologin)
+log "Creating infinitOS user..."
 chroot "$CHROOT_DIR" bash -c '
     useradd -m -s /bin/bash infinitos 2>/dev/null || true
     echo "infinitos:infinitos" | chpasswd 2>/dev/null || true
@@ -122,11 +108,8 @@ EOF
 # Install infinitOS branding files
 # ---------------------------------------------------------------------------
 log "Installing infinitOS branding..."
-
 BRAND_DIR="$CHROOT_DIR/usr/share/infinitos"
 mkdir -p "$BRAND_DIR"
-
-# Create a simple motif/branding file
 cat > "$BRAND_DIR/branding.conf" <<'EOF'
 [infinitOS]
 Name=infinitOS Debian
