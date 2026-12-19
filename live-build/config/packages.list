@@ -1,0 +1,50 @@
+# infinitOS Debian live-build packages list
+# Packages to install in the live environment
+
+# Kernel and bootloader
+linux-image-amd64
+grub-efi-amd64
+grub-pc-bin
+
+# Desktop environment (KDE Plasma)
+task-kde-desktop
+
+# Browser
+firefox-esr
+
+# Bluetooth
+bluez
+bluez-tools
+
+# Network
+network-manager
+wpasupplicant
+
+# Wine (64-bit Windows compatibility)
+wine64
+
+# System utilities
+locales
+sudo
+curl
+wget
+ca-certificates
+git
+vim
+htop
+
+# Live system support
+live-boot
+live-config
+squashfs-tools
+
+# Display manager
+sddm
+
+# Audio
+pipewire
+pipewire-pulse
+
+# Fonts
+fonts-dejavu-core
+fonts-noto-color-emoji

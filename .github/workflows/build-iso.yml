@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    timeout-minutes: 180
+    timeout-minutes: 240
 
     steps:
       - name: Checkout repository
@@ -18,6 +18,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
+            live-build \
             debootstrap \
             squashfs-tools \
             xorriso \
@@ -28,22 +29,25 @@ jobs:
             python3 \
             git \
             curl \
-            ca-certificates
+            ca-certificates \
+            cpio \
+            gzip
 
       - name: Make scripts executable
         run: |
           chmod +x scripts/*.sh
+          chmod +x live-build/config/hooks/norm/*.sh
           chmod +x assets/*.py
 
       - name: Generate splash screen
         run: |
-          mkdir -p build
-          python3 assets/make-splash.py build/splash-test.png
-          ls -la build/
+          mkdir -p live-build/config/includes.chroot/usr/share/infinitos
+          python3 assets/make-splash.py live-build/config/includes.chroot/usr/share/infinitos/splash.png
+          ls -la live-build/config/includes.chroot/usr/share/infinitos/
 
-      - name: Build ISO
+      - name: Build ISO with live-build
         run: |
-          sudo ./scripts/build-iso.sh
+          sudo ./scripts/build-live-iso.sh
         env:
           DEBIAN_FRONTEND: noninteractive
 
@@ -52,12 +56,12 @@ jobs:
         with:
           name: infinitOS-debian-iso
           path: |
-            build/infinitOS-debian.iso
-            build/infinitOS-debian.iso.sha256
+            live-build/output/infinitos-debian.amd64.iso
+            live-build/output/infinitos-debian.amd64.iso.sha256
           retention-days: 30
 
       - name: Verify ISO
         run: |
-          ls -lh build/infinitOS-debian.iso
-          file build/infinitOS-debian.iso
-          cat build/infinitOS-debian.iso.sha256
+          ls -lh live-build/output/infinitos-debian.amd64.iso
+          file live-build/output/infinitos-debian.amd64.iso
+          cat live-build/output/infinitos-debian.amd64.iso.sha256

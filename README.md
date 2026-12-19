@@ -25,12 +25,18 @@ infinitOS Debian is a Linux distribution built on top of Debian 13 (Trixie) with
 ```
 ├── README.md                  # This file
 ├── scripts/
-│   ├── build-iso.sh          # Main ISO build script
-│   └── configure-chroot.sh   # Chroot configuration (KDE, branding, etc.)
+│   └── build-live-iso.sh     # ISO build script (uses live-build)
+├── live-build/
+│   ├── config/
+│   │   ├── packages.list     # Packages to install
+│   │   ├── sources.list      # Debian repositories
+│   │   └── hooks/norm/
+│   │       └── 99-infinitos-liquid-glass.sh  # KDE liquid glass config
+│   └── output/               # Build output (ISO)
 ├── assets/
 │   └── make-splash.py        # Splash screen generator
-├── config/
-│   └── ...                   # Configuration files
+├── docs/
+│   └── index.html            # GitHub Pages website
 └── .github/
     └── workflows/
         └── build-iso.yml     # GitHub Actions ISO build workflow
@@ -38,14 +44,16 @@ infinitOS Debian is a Linux distribution built on top of Debian 13 (Trixie) with
 
 ## Building the ISO
 
+This project uses **live-build** (the standard Debian tool for creating live ISO images).
+
 ### Prerequisites
 
 On a Debian 12+ host (or inside a Docker container):
 
 ```bash
-sudo apt install debootstrap squashfs-tools xorriso \
-  grub-pc-bin grub-efi-amd64-bin mtools isolinux syslinux-common \
-  python3 git curl
+sudo apt install live-build debootstrap squashfs-tools xorriso \
+  grub-pc-bin grub-efi-amd64-bin mtools dosfstools \
+  python3 git curl cpio gzip
 ```
 
 ### Build
@@ -56,12 +64,17 @@ git clone https://github.com/perssonne91-del/InfinitOS-debian.git
 cd InfinitOS-debian
 
 # Run the build
-sudo ./scripts/build-iso.sh
+sudo ./scripts/build-live-iso.sh
 ```
 
 The build produces:
-- `build/infinitOS-debian.iso` — bootable hybrid ISO
-- `build/infinitOS-debian.iso.sha256` — checksum
+- `live-build/output/infinitos-debian.amd64.iso` — bootable hybrid ISO
+- `live-build/output/infinitos-debian.amd64.iso.sha256` — checksum
+
+### Build time
+
+The first build takes **20-40 minutes** (downloading packages, building squashfs, etc.).
+Subsequent builds are faster thanks to caching.
 
 ### GitHub Actions
 
