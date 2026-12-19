@@ -50,10 +50,12 @@ configure_lb() {
     # Clean previous configuration
     rm -rf config/chroot config/binary config/bootloaders 2>/dev/null || true
 
-    # Run lb config with minimal universal options
+    # Run lb config with Debian mirrors explicitly set
     lb config \
-        --distribution trixie \
+        --distributions trixie \
         --architectures amd64 \
+        --parent-mirror-bootstrap "http://deb.debian.org/debian" \
+        --parent-mirror-chroot "http://deb.debian.org/debian" \
         --bootappend-live "boot=live components quiet splash" \
         --iso-application "infinitOS Debian" \
         --iso-publisher "infinitOS Project" \
