@@ -30,6 +30,17 @@ mount -t devpts devpts "$CHROOT_DIR/dev/pts" 2>/dev/null || true
 cp /etc/resolv.conf "$CHROOT_DIR/etc/resolv.conf" 2>/dev/null || true
 
 # ---------------------------------------------------------------------------
+# Enable non-free-firmware and contrib repositories
+# (debootstrap minbase only enables main; linux-firmware is in non-free-firmware)
+# ---------------------------------------------------------------------------
+log "Enabling non-free-firmware and contrib repositories..."
+cat > "$CHROOT_DIR/etc/apt/sources.list" <<'EOF'
+deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
+deb http://security.debian.org/debian-security trixie-security main contrib non-free non-free-firmware
+EOF
+
+# ---------------------------------------------------------------------------
 # Update package lists
 # ---------------------------------------------------------------------------
 log "Updating package lists..."
