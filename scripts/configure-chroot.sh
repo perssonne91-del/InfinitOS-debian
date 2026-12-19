@@ -54,7 +54,6 @@ chroot "$CHROOT_DIR" apt-get install -y --no-install-recommends \
     linux-image-amd64 \
     grub-efi-amd64 \
     grub-pc \
-    linux-firmware \
     network-manager \
     wpasupplicant \
     locales \
