@@ -50,25 +50,14 @@ configure_lb() {
     # Clean previous configuration
     rm -rf config/chroot config/binary config/bootloaders 2>/dev/null || true
 
-    # Run lb config with our settings
+    # Run lb config with minimal universal options
     lb config \
-        --debian-installer none \
-        --bootappend-live "boot=live components quiet splash infinitos.branding=default" \
-        --iso-application "infinitOS Debian" \
-        --iso-publisher "infinitOS Project" \
-        --iso-preparer "infinitOS Project" \
-        --iso-volume "INFINITOS" \
-        --parser chroot \
         --distribution trixie \
         --architectures amd64 \
-        --parent-mirror "http://deb.debian.org/debian" \
-        --parent-distribution "trixie" \
-        --debootstrap-options "--arch=amd64 --variant=minbase" \
-        --apt-indices false \
-        --apt-source-archives false \
-        --cache true \
-        --cache-indices true \
-        --cache-source-archives true
+        --bootappend-live "boot=live components quiet splash" \
+        --iso-application "infinitOS Debian" \
+        --iso-publisher "infinitOS Project" \
+        --iso-volume "INFINITOS"
 
     log "live-build configured."
 }
