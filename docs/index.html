@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>infinitOS Debian — Beyond limits</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #2d1b4e 100%);
+            color: #fff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header */
+        header {
+            padding: 60px 0;
+            text-align: center;
+        }
+        .logo {
+            font-size: 4rem;
+            font-weight: 300;
+            background: linear-gradient(90deg, #00d4ff, #7b2fff, #ff2fd6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        .tagline {
+            font-size: 1.2rem;
+            color: #a0a0b0;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #b0b0c0;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(90deg, #00d4ff, #7b2fff);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(123, 47, 255, 0.4);
+        }
+        /* Sections */
+        section {
+            padding: 60px 0;
+        }
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        /* Features grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .feature {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .feature:hover {
+            transform: translateY(-5px);
+            border-color: rgba(123, 47, 255, 0.5);
+        }
+        .feature h3 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        .feature p {
+            color: #b0b0c0;
+            font-size: 0.95rem;
+        }
+        /* Apps grid */
+        .apps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .app {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .app-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        .app-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        .app-desc {
+            color: #909090;
+            font-size: 0.85rem;
+        }
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 60px;
+        }
+        footer a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        .footer-links {
+            margin-top: 20px;
+        }
+        .footer-links a {
+            margin: 0 15px;
+        }
+        /* Badge */
+        .badge {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">infinitOS</div>
+            <div class="tagline">Beyond limits</div>
+        </header>
+
+        <div class="hero">
+            <span class="badge">Debian 13 · KDE Plasma · AMD64</span>
+            <h2>Un OS personnalisé, gratuit et open source</h2>
+            <p>
+                infinitOS Debian est une distribution Linux basée sur Debian 13 (Trixie)
+                avec KDE Plasma, branding original, et une ISO bootable hybride BIOS/UEFI.
+            </p>
+            <a href="https://github.com/perssonne91-del/InfinitOS-debian/actions" class="btn">
+                Télécharger l'ISO
+            </a>
+        </div>
+
+        <section>
+            <h2 class="section-title">Fonctionnalités</h2>
+            <div class="features">
+                <div class="feature">
+                    <h3>KDE Plasma</h3>
+                    <p>Bureau moderne et personnalisable avec effets d'animation fluides.</p>
+                </div>
+                <div class="feature">
+                    <h3>Firefox ESR</h3>
+                    <p>Navigateur web rapide et sécurisé, préinstallé.</p>
+                </div>
+                <div class="feature">
+                    <h3>Wine 64-bit</h3>
+                    <p>Compatibilité partielle pour exécuter des applications Windows .exe.</p>
+                </div>
+                <div class="feature">
+                    <h3>Bluetooth & WiFi</h3>
+                    <p>Connectivité complète avec applets natifs KDE Plasma.</p>
+                </div>
+                <div class="feature">
+                    <h3>ISO Bootable</h3>
+                    <p>Image hybride BIOS/UEFI, flashable avec Balena Etcher ou dd.</p>
+                </div>
+                <div class="feature">
+                    <h3>Build Automatique</h3>
+                    <p>ISO construite automatiquement via GitHub Actions à chaque push.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Applications incluses</h2>
+            <div class="apps">
+                <div class="app">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a5a);">🌐</div>
+                    <div class="app-name">Firefox ESR</div>
+                    <div class="app-desc">Navigateur web</div>
+                </div>
+                <div class="app">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #4ecdc4, #45b7d1);">💻</div>
+                    <div class="app-name">Konsole</div>
+                    <div class="app-desc">Terminal</div>
+                </div>
+                <div class="app">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #95e1d3, #4ecdc4);">⚙️</div>
+                    <div class="app-name">System Settings</div>
+                    <div class="app-desc">Réglages système</div>
+                </div>
+                <div class="app">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #f9a826, #f39c12);">🎵</div>
+                    <div class="app-name">Music Player</div>
+                    <div class="app-desc">Lecteur audio</div>
+                </div>
+                <div class="app">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #a29bfe, #6c5ce7);">🛒</div>
+                    <div class="app-name">Discover</div>
+                    <div class="app-desc">Store d'applications</div>
+                </div>
+                <div class="app">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #00d4ff, #7b2fff);">🪟</div>
+                    <div class="app-name">Wine</div>
+                    <div class="app-desc">Compatibilité .exe</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>
+                Projet open source · Based on
+                <a href="https://www.debian.org/">Debian 13</a> ·
+                <a href="https://kde.org/">KDE Plasma</a>
+            </p>
+            <div class="footer-links">
+                <a href="https://github.com/perssonne91-del/InfinitOS-debian">GitHub</a>
+                <a href="https://github.com/perssonne91-del/InfinitOS-debian/actions">Builds</a>
+                <a href="mailto:perssonne91@gmail.com">Contact</a>
+            </div>
+            <p style="margin-top: 20px; color: #606070; font-size: 0.85rem;">
+                infinitOS Debian · Beyond limits · 2026
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
