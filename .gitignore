@@ -1,0 +1,19 @@
+# Build artifacts
+build/
+*.iso
+*.iso.sha256
+*.img
+
+# Chroot
+chroot/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

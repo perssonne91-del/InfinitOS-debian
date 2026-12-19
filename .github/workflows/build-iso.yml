@@ -1,0 +1,63 @@
+name: Build infinitOS Debian ISO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            debootstrap \
+            squashfs-tools \
+            xorriso \
+            grub-pc-bin \
+            grub-efi-amd64-bin \
+            mtools \
+            dosfstools \
+            python3 \
+            git \
+            curl \
+            ca-certificates
+
+      - name: Make scripts executable
+        run: |
+          chmod +x scripts/*.sh
+          chmod +x assets/*.py
+
+      - name: Generate splash screen
+        run: |
+          mkdir -p build
+          python3 assets/make-splash.py build/splash-test.png
+          ls -la build/
+
+      - name: Build ISO
+        run: |
+          sudo ./scripts/build-iso.sh
+        env:
+          DEBIAN_FRONTEND: noninteractive
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: infinitOS-debian-iso
+          path: |
+            build/infinitOS-debian.iso
+            build/infinitOS-debian.iso.sha256
+          retention-days: 30
+
+      - name: Verify ISO
+        run: |
+          ls -lh build/infinitOS-debian.iso
+          file build/infinitOS-debian.iso
+          cat build/infinitOS-debian.iso.sha256
