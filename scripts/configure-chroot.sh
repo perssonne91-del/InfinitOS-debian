@@ -73,6 +73,31 @@ chroot "$CHROOT_DIR" apt-get install -y --no-install-recommends \
     ca-certificates
 
 # ---------------------------------------------------------------------------
+# Enable i386 multiarch for 32-bit Windows applications via Wine
+# ---------------------------------------------------------------------------
+log "Enabling i386 multiarch for Wine..."
+chroot "$CHROOT_DIR" dpkg --add-architecture i386
+chroot "$CHROOT_DIR" apt-get update
+
+# ---------------------------------------------------------------------------
+# Install Firefox ESR (web browser)
+# ---------------------------------------------------------------------------
+log "Installing Firefox ESR..."
+chroot "$CHROOT_DIR" apt-get install -y --no-install-recommends firefox-esr
+
+# ---------------------------------------------------------------------------
+# Install Bluetooth support
+# ---------------------------------------------------------------------------
+log "Installing Bluetooth support..."
+chroot "$CHROOT_DIR" apt-get install -y --no-install-recommends bluez bluez-tools
+
+# ---------------------------------------------------------------------------
+# Install Wine for Windows .exe compatibility (64-bit)
+# ---------------------------------------------------------------------------
+log "Installing Wine 64-bit (large download)..."
+chroot "$CHROOT_DIR" apt-get install -y --no-install-recommends wine64
+
+# ---------------------------------------------------------------------------
 # Configure locales (French and English)
 # ---------------------------------------------------------------------------
 log "Configuring locales..."
