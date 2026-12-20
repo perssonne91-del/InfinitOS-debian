@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+mkdir -p /opt/infinit-nova
+python3 -m venv --system-site-packages /opt/infinit-nova/venv
+/opt/infinit-nova/venv/bin/pip install vosk
+curl -fL --retry 3 https://alphacephei.com/vosk/models/vosk-model-small-fr-0.22.zip -o /tmp/nova-model.zip
+unzip -q /tmp/nova-model.zip -d /opt/infinit-nova
+mv /opt/infinit-nova/vosk-model-small-fr-0.22 /opt/infinit-nova/model
+rm /tmp/nova-model.zip
