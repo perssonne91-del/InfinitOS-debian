@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nova
+Comment=Assistant vocal local — dire Hey Nova
+Exec=/opt/infinit-nova/venv/bin/python /usr/share/infinitos/nova.py
+Icon=audio-input-microphone
+Terminal=true
+Categories=Utility;
