@@ -11,6 +11,7 @@ fi
 command -v lb >/dev/null || { echo "Install live-build first." >&2; exit 1; }
 cd "$LB"
 mkdir -p config/package-lists "$OUT"
+chmod +x config/hooks/live/0200-nova.hook.chroot
 # live-build reads package lists from config/package-lists.
 cp config/packages.list config/package-lists/infinitos.list.chroot
 lb config \
