@@ -3,8 +3,6 @@
 
 # Kernel and bootloader
 linux-image-amd64
-grub-efi-amd64
-grub-pc-bin
 
 # Desktop environment (KDE Plasma)
 task-kde-desktop
