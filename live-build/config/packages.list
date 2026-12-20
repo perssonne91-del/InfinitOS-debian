@@ -55,3 +55,7 @@ python3-pyaudio
 espeak-ng
 curl
 unzip
+
+# Game Zone interface and KDE software updates
+python3-tk
+plasma-discover
