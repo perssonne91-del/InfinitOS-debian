@@ -46,3 +46,12 @@ pipewire-pulse
 # Fonts
 fonts-dejavu-core
 fonts-noto-color-emoji
+
+# Infinit Browser and local Nova voice assistant
+chromium
+python3
+python3-venv
+python3-pyaudio
+espeak-ng
+curl
+unzip
