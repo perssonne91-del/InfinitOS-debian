@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Game Zone
+Comment=Retrouver vos lanceurs de jeux
+Exec=python3 /usr/share/infinitos/game-zone.py
+Icon=applications-games
+Terminal=false
+Categories=Game;

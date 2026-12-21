@@ -1,67 +1,31 @@
-name: Build infinitOS Debian ISO
-
+name: Build infinitOS ISO
 on:
   push:
-    branches: [main]
+    branches: [main, fix/iso-build-and-site]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install build dependencies
+      - uses: actions/checkout@v4
+      - name: Build in Debian Trixie
         run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            live-build \
-            debootstrap \
-            squashfs-tools \
-            xorriso \
-            grub-pc-bin \
-            grub-efi-amd64-bin \
-            mtools \
-            dosfstools \
-            python3 \
-            git \
-            curl \
-            ca-certificates \
-            cpio \
-            gzip
-
-      - name: Make scripts executable
-        run: |
-          chmod +x scripts/*.sh
-          chmod +x live-build/config/hooks/norm/*.sh
-          chmod +x assets/*.py
-
-      - name: Generate splash screen
-        run: |
-          mkdir -p live-build/config/includes.chroot/usr/share/infinitos
-          python3 assets/make-splash.py live-build/config/includes.chroot/usr/share/infinitos/splash.png
-          ls -la live-build/config/includes.chroot/usr/share/infinitos/
-
-      - name: Build ISO with live-build
-        run: |
-          sudo ./scripts/build-live-iso.sh
-        env:
-          DEBIAN_FRONTEND: noninteractive
-
-      - name: Upload ISO artifact
+          docker run --rm --privileged -v "$PWD:/work" -w /work debian:trixie bash -ec '
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools syslinux-common isolinux python3 ca-certificates cpio gzip
+            mkdir -p live-build/config/includes.chroot/usr/share/infinitos
+            python3 assets/make-splash.py live-build/config/includes.chroot/usr/share/infinitos/splash.png
+            bash scripts/build-live-iso.sh
+          '
+      - name: Upload ISO and checksum
         uses: actions/upload-artifact@v4
         with:
           name: infinitOS-debian-iso
           path: |
-            live-build/output/infinitos-debian.amd64.iso
-            live-build/output/infinitos-debian.amd64.iso.sha256
+            live-build/output/*.iso
+            live-build/output/*.sha256
+          if-no-files-found: error
           retention-days: 30
-
-      - name: Verify ISO
-        run: |
-          ls -lh live-build/output/infinitos-debian.amd64.iso
-          file live-build/output/infinitos-debian.amd64.iso
-          cat live-build/output/infinitos-debian.amd64.iso.sha256
