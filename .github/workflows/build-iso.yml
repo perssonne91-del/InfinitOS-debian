@@ -1,7 +1,7 @@
 name: Build infinitOS ISO
 on:
   push:
-    branches: [main]
+    branches: [main, fix/iso-build-and-site]
   workflow_dispatch:
 
 jobs:
